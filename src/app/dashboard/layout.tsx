@@ -28,7 +28,13 @@ export default function DashboardLayout({ children }: DashboardLayoutProps) {
             >
               Overview
             </Link>
-            {["Workouts", "Nutrition", "Progress"].map((item) => (
+            <Link
+              href="/dashboard/workouts"
+              className="block rounded-lg px-3 py-2 text-sm font-medium text-foreground hover:bg-muted"
+            >
+              Workouts
+            </Link>
+            {["Nutrition", "Progress"].map((item) => (
               <span
                 key={item}
                 aria-disabled="true"
