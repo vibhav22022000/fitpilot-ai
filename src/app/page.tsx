@@ -1,7 +1,9 @@
+import Link from "next/link";
+
 import { Container } from "@/components/layout/Container";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 const features = [
   {
@@ -33,7 +35,12 @@ export default function Home() {
               a simple AI fitness copilot.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button size="lg">Get Started</Button>
+              <Link
+                href="/dashboard"
+                className={buttonVariants({ size: "lg" })}
+              >
+                Get Started
+              </Link>
               <Button variant="outline" size="lg">
                 Learn More
               </Button>
@@ -41,8 +48,9 @@ export default function Home() {
           </section>
 
           <section
+            id="features"
             aria-labelledby="features-heading"
-            className="mt-20 sm:mt-24"
+            className="mt-20 scroll-mt-20 sm:mt-24"
           >
             <h2 id="features-heading" className="sr-only">
               Features
@@ -62,6 +70,53 @@ export default function Home() {
                 </article>
               ))}
             </div>
+          </section>
+
+          <section
+            id="pricing"
+            aria-labelledby="pricing-heading"
+            className="mt-20 scroll-mt-20 sm:mt-24"
+          >
+            <h2
+              id="pricing-heading"
+              className="text-2xl font-semibold tracking-tight text-foreground"
+            >
+              Pricing
+            </h2>
+            <article className="mt-6 max-w-sm rounded-lg border border-border bg-card p-6">
+              <h3 className="font-semibold text-card-foreground">Starter</h3>
+              <p className="mt-3 text-3xl font-semibold text-card-foreground">
+                Free
+              </p>
+              <ul className="mt-6 space-y-3 text-sm text-muted-foreground">
+                <li>Workout tracking</li>
+                <li>Nutrition tracking</li>
+                <li>Basic AI guidance</li>
+              </ul>
+              <Link
+                href="/dashboard"
+                className={buttonVariants({ className: "mt-6" })}
+              >
+                Start Free
+              </Link>
+            </article>
+          </section>
+
+          <section
+            id="about"
+            aria-labelledby="about-heading"
+            className="mt-20 scroll-mt-20 sm:mt-24"
+          >
+            <h2
+              id="about-heading"
+              className="text-2xl font-semibold tracking-tight text-foreground"
+            >
+              Built for smarter fitness decisions
+            </h2>
+            <p className="mt-4 max-w-2xl leading-7 text-muted-foreground">
+              FitPilot AI combines fitness tracking with AI-powered guidance to
+              help you plan healthier routines.
+            </p>
           </section>
         </Container>
       </main>

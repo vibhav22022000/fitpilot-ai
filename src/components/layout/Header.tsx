@@ -1,7 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Container } from "./Container";
 
-const navigation = ["Features", "Pricing", "About"];
+const navigation = [
+  { label: "Features", href: "#features" },
+  { label: "Pricing", href: "#pricing" },
+  { label: "About", href: "#about" },
+];
 
 export function Header() {
   return (
@@ -13,11 +17,11 @@ export function Header() {
         <nav aria-label="Main navigation" className="hidden gap-6 sm:flex">
           {navigation.map((item) => (
             <a
-              key={item}
-              href="#"
+              key={item.href}
+              href={item.href}
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
-              {item}
+              {item.label}
             </a>
           ))}
         </nav>
